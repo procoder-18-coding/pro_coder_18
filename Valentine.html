@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200..1000&family=Great+Vibes&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff0f5, #ffe6eb);
+    font-family: "Nunito", sans-serif;
+}
+
+/* FLOATING HEARTS BACKGROUND */
+.heart-bg span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+    }
+    to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTAINER */
+.container {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* HEADERS */
+h1 {
+    font-size: 2.6em;
+    color: #d32f2f;
+}
+
+.subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2em;
+    color: #ff4d6d;
+    margin-top: 10px;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* BUTTONS */
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    font-size: 1.4em;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.yes-button {
+    background-color: #fa0561;
+    color: white;
+    margin-right: 10px;
+}
+
+.no-button {
+    background-color: #d3d3d3;
+}
+
+/* HEART BUTTON */
+.heart-button {
+    font-size: 3.5em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: heartbeat 1.4s infinite;
+    margin-top: 25px;
+}
+
+/* GIFS */
+.gif_container img {
+    width: 280px;
+    margin-top: 20px;
+    border-radius: 14px;
+}
+
+/* LOVE TEXT */
+.love-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.8em;
+    color: #d32f2f;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    animation: floatIn 2s ease forwards;
+}
+
+.name {
+    position: relative;
+    animation: glow 2s infinite alternate;
+}
+
+/* SPARKLES */
+.name::after {
+    content: "✨";
+    position: absolute;
+    top: -20px;
+    right: -25px;
+    animation: sparkle 1.5s infinite;
+}
+
+/* HEART */
+.love-heart {
+    font-size: 1.3em;
+    animation: heartbeat 1.3s infinite;
+}
+
+/* SCREENS */
+#yes-screen,
+#love-screen {
+    display: none;
+}
+
+/* ANIMATIONS */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.25); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff8fa3, 0 0 20px #ff4d6d;
+    }
+    to {
+        text-shadow: 0 0 25px #ff4d6d, 0 0 45px #ff1e56;
+    }
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 600px) {
+    .love-text {
+        font-size: 3.6em;
+    }
+    h1 {
+        font-size: 2.2em;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="heart-bg">
+    <span style="left:5%; animation-duration:10s;">💞</span>
+    <span style="left:20%; animation-duration:12s;">💖</span>
+    <span style="left:35%; animation-duration:9s;">💕</span>
+    <span style="left:50%; animation-duration:11s;">💘</span>
+    <span style="left:65%; animation-duration:13s;">💓</span>
+    <span style="left:80%; animation-duration:10s;">💗</span>
+    <span style="left:95%; animation-duration:14s;">❤️</span>
+</div>
+
+<!-- QUESTION SCREEN -->
+<div class="container" id="question-screen">
+    <div class="gif_container">
+        <img src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif">
+    </div>
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+        <button class="yes-button" onclick="handleYes()">Yes</button>
+        <button class="no-button" onclick="handleNo()">No</button>
+    </div>
+</div>
+
+<!-- YES SCREEN -->
+<div class="container" id="yes-screen">
+    <h1>Knew you would say yes! ❤️</h1>
+    <div class="gif_container">
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif">
+    </div>
+    <button class="heart-button" onclick="showLove()">❤️</button>
+</div>
+
+<!-- LOVE SCREEN -->
+<div class="container" id="love-screen">
+    <div class="love-text">
+        <span class="name">Ishaan</span>
+        <span class="love-heart">❤️</span>
+        <span class="name">Saanvi</span>
+    </div>
+    <div class="subtitle">Forever & Always</div>
+</div>
+
+<script>
+const messages = [
+    "Are you sure?",
+    "Really sure??",
+    "Are you positive?",
+    "Pookie please...",
+    "Just think about it!",
+    "If you say no, I will be really sad...",
+    "I will be very sad...",
+    "I will be very very very sad...",
+    "Ok fine, I will stop asking...",
+    "Just kidding, say yes please! ❤️"
+];
+
+let index = 0;
+
+function handleNo() {
+    const noBtn = document.querySelector('.no-button');
+    const yesBtn = document.querySelector('.yes-button');
+
+    noBtn.textContent = messages[index];
+    index = (index + 1) % messages.length;
+
+    const size = parseFloat(getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = `${size * 1.25}px`;
+}
+
+function handleYes() {
+    document.getElementById('question-screen').style.display = 'none';
+    document.getElementById('yes-screen').style.display = 'block';
+}
+
+function showLove() {
+    document.getElementById('yes-screen').style.display = 'none';
+    document.getElementById('love-screen').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
